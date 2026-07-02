@@ -211,6 +211,11 @@ proxy:
       target: https://api.pagerduty.com
       headers:
         Authorization: Token token=${PAGERDUTY_TOKEN}
+    # Proxy for the Grafana plugin (@backstage-community/plugin-grafana).
+    '/grafana/api':
+      target: ${GRAFANA_DOMAIN}
+      headers:
+        Authorization: Bearer ${GRAFANA_TOKEN}
 
 organization:
   name: My Company
@@ -227,6 +232,56 @@ techdocs:
     # pullImage: true # or false to disable automatic pulling of image (e.g. if custom docker login is required)
   publisher:
     type: 'local' # Alternatives - 'googleGcs' or 'awsS3' or 'azureBlobStorage' or 'openStackSwift'. Read documentation for using alternatives.
+
+# Grafana plugin (@backstage-community/plugin-grafana).
+# The proxy endpoint above ('/grafana/api') carries the authenticated API calls.
+grafana:
+  # Base URL of the Grafana instance, used to build links to dashboards/alerts.
+  domain: ${GRAFANA_DOMAIN}
+  # Set to true when the instance uses Grafana Unified Alerting (Grafana 8+).
+  unifiedAlerting: true
+
+# Jira Dashboard plugin (@axis-backstage/plugin-jira-dashboard-backend).
+# Reads the `jira.com/*` annotations on entities. No proxy needed — the backend
+# talks to Jira directly using the instance token(s) below.
+jiraDashboard:
+  # Annotation prefix; must match the keys used in catalog-info.yaml.
+  annotationPrefix: jira.com
+  instances:
+    - name: default
+      baseUrl: ${JIRA_BASE_URL} # e.g. https://your-domain.atlassian.net/rest/api/3/
+      token: ${JIRA_TOKEN}
+      defaultFilters:
+        - name: 'Open issues'
+          shortName: 'Open'
+          query: 'statusCategory != Done ORDER BY updated DESC, priority DESC'
+
+# Confluence search collator (@backstage-community/plugin-search-backend-module-confluence-collator).
+# Confluence has no entity annotation; indexing is scoped by space/query here.
+confluence:
+  baseUrl: ${CONFLUENCE_BASE_URL} # e.g. https://your-domain.atlassian.net/wiki
+  auth:
+    type: basic # Alternatives - 'bearer' (PAT) or 'userpass' for self-hosted.
+    email: ${CONFLUENCE_EMAIL}
+    token: ${CONFLUENCE_TOKEN}
+  spaces:
+    - BACKSTAGE
+  # Optional CQL filter, ANDed with the spaces above.
+  # query: 'type = page'
+
+# Postman plugin (@postman-solutions/postman-backstage-backend-plugin).
+# No proxy needed — the backend plugin exposes its own REST endpoints that the
+# frontend calls against backend.baseUrl. Use a least-privilege API key, never an
+# admin key (an admin key would expose all team collections/APIs).
+postman:
+  baseUrl: https://api.postman.com # EU data center: https://api.eu.postman.com
+  apiKey: ${POSTMAN_API_KEY}
+  cache:
+    ttl: 600 # seconds
+  # Optional: auto-populate the catalog from Postman entities carrying this tag.
+  # entityProvider:
+  #   synchEntitiesWithTag: backstage-plugin
+  #   synchInterval: 2 # minutes
 
 integrations:
   github:
