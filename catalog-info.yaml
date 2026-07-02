@@ -13,6 +13,23 @@ metadata:
       url: https://backstage.io/storybook
     - title: Discord Chat
       url: https://discord.com/invite/EBHEGzX
+    # Confluence has no entity annotation (search-collator based), so the space
+    # is linked here. Configure indexing via `confluence.spaces` in app-config.yaml.
+    - title: Confluence Space
+      url: https://your-domain.atlassian.net/wiki/spaces/BACKSTAGE
+      icon: docs
+  # --- Postman (@postman-solutions/postman-backstage-plugin) ---
+  # NOTE: unlike every other integration here, the Postman plugin reads these keys
+  # as DIRECT children of `metadata:` (NOT under `metadata.annotations`). Placing
+  # them under annotations silently does nothing. The PostmanCard is designed for
+  # `kind: API` entities; on this Component it only renders if the card is mounted
+  # on the Component page. Replace the IDs with real Postman workspace/collection IDs.
+  postman/workspace/id: 'YOUR_WORKSPACE_ID'
+  postman/collection/id: 'YOUR_COLLECTION_ID'
+  # Optional alternatives:
+  # postman/collections/ids: ['ID_1', 'ID_2']
+  # postman/collections/tag: backstage
+  # postman/monitor/id: 'YOUR_MONITOR_ID'
   annotations:
     # Identifies the GitHub repository for this entity. This single annotation
     # also enables the GitHub Actions plugin, surfacing CI/CD workflow runs for
@@ -25,6 +42,23 @@ metadata:
     # Enables the TechDocs documentation for this entity, generated from this repo.
     backstage.io/techdocs-ref: dir:.
     lighthouse.com/website-url: https://backstage.io
+    # --- Grafana (@backstage-community/plugin-grafana) ---
+    # Selects dashboards shown in the EntityGrafanaDashboardsCard (Grafana search expression).
+    grafana/dashboard-selector: "tags @> 'backstage'"
+    # Selects alerts by label(s) for the EntityGrafanaAlertsCard (unified alerting).
+    grafana/alert-label-selector: 'service=backstage'
+    # Dashboard URL embedded by EntityOverviewDashboardViewer. Replace with a real dashboard URL.
+    grafana/overview-dashboard: 'https://monitoring.example.com/d/xxxxxxxxx/backstage?orgId=1'
+    # --- Jira Dashboard (@axis-backstage/plugin-jira-dashboard) ---
+    # Project(s) shown in the EntityJiraDashboardContent. CSV for multiple,
+    # `instance-name/` prefix to target a specific configured instance.
+    jira.com/project-key: BACKSTAGE
+    # Optional: extra issue tables driven by saved Jira filter IDs (CSV).
+    # jira.com/filter-ids: 12345,67890
+    # Optional: restrict to specific Jira components (CSV).
+    # jira.com/components: catalog,scaffolder
+    # Optional: full custom JQL override (only matching issues are shown).
+    # jira.com/jql: project = BACKSTAGE AND statusCategory != Done
 spec:
   type: library
   owner: CNCF
