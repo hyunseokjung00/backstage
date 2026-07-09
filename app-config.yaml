@@ -114,7 +114,13 @@ jiraDashboard:
   annotationPrefix: jira.com
   instances:
     - name: default
-      baseUrl: ${JIRA_BASE_URL} # e.g. https://your-domain.atlassian.net/rest/api/3/
+      # Must include the REST API version path — the plugin does NOT append it.
+      # Default (v2): https://your-domain.atlassian.net/rest/api/2/
+      # For v3 set `useApiV3: true` and use .../rest/api/3/
+      baseUrl: ${JIRA_BASE_URL}
+      # Used verbatim as the Authorization header — include the scheme yourself:
+      #   Jira Cloud (basic): "Basic <base64 of email:api-token>"
+      #   Server/PAT (bearer): "Bearer <personal-access-token>"
       token: ${JIRA_TOKEN}
       defaultFilters:
         - name: 'Open issues'

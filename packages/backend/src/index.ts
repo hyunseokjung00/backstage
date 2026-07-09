@@ -74,4 +74,9 @@ backend.add(rootSystemMetadataServiceFactory);
 
 backend.add(import('@backstage/plugin-events-backend-module-google-pubsub'));
 backend.add(import('@backstage/plugin-mcp-actions-backend'));
+
+// Jira Dashboard backend — serves the EntityJiraDashboardContent tab. Reads the
+// `jira.com/*` annotations and the `jiraDashboard` config in app-config.yaml.
+backend.add(import('@axis-backstage/plugin-jira-dashboard-backend'));
+
 backend.start();

@@ -35,6 +35,8 @@
     ]
   },
   "dependencies": {
+    "@axis-backstage/plugin-jira-dashboard": "^2.3.4",
+    "@backstage-community/plugin-grafana": "^0.21.0",
     "@backstage/app-defaults": "workspace:^",
     "@backstage/catalog-model": "workspace:^",
     "@backstage/cli": "workspace:^",
